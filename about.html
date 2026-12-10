@@ -39,6 +39,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:40;color:#000;background:rgba
 .brand{font-family:var(--H);text-transform:uppercase;font-size:15px;text-decoration:none;letter-spacing:-.01em}
 .brand span,.ft-brand span{display:inline-block;animation:glow 7s calc(.6s + var(--k) * 70ms) infinite both}
 @keyframes glow{0%{color:#000}3%{color:var(--blue)}45%{color:var(--blue)}52%{color:#000}100%{color:#000}}
+.brand .w{white-space:nowrap}@media (max-width:599px){.brand{display:block;max-width:12ch;line-height:1.1}}
 @media (prefers-reduced-motion:reduce){.brand span,.ft-brand span{animation:none}}
 .links{display:flex;gap:30px;list-style:none}
 .links a{text-decoration:none;font-weight:600;text-transform:uppercase;font-size:13px}
@@ -391,7 +392,7 @@ footer a{text-decoration:none}
   .gal-head a{font-size:13px}
   .about-grid{gap:28px}
   .about h2{font-size:30px;margin-bottom:14px}
-  .about .big{font-size:14px}
+  .about .big{font-size:16px;line-height:24px}
   .about .cta,.ab .cta{font-size:11.5px;padding:14px 18px;white-space:normal;text-align:center;display:flex;justify-content:center}
   .more{display:inline-block;margin:18px 0 0}
   .contact-grid{gap:34px}.ct-photo{display:none}
@@ -501,7 +502,7 @@ footer a{text-decoration:none}
     <a class="brand" href="/">Colours by Pia Miriam</a>
     <script>/* logo: letters light up in blue one by one */
     (() => { const b = document.querySelector('.brand'); b.setAttribute('aria-label', b.textContent);
-      b.innerHTML = [...b.textContent].map((c, i) => `<span aria-hidden="true" style="--k:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); })();</script>
+      let k = 0; b.innerHTML = b.textContent.split(' ').map(w => `<span class="w">${[...w].map(c => `<span aria-hidden="true" style="--k:${k++}">${c}</span>`).join('')}</span>`).join(' '); })();</script>
     <div class="langs-m"><details class="langs lang-pick"><summary aria-label="Language: EN">EN<i aria-hidden="true"></i></summary><div><a href="/es-about" hreflang="es" lang="es">ES</a><a href="/pt-about" hreflang="pt" lang="pt">PT</a></div></details></div>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const o=document.querySelector('.links').classList.toggle('open');document.querySelector('header').classList.toggle('menu-open',o);this.setAttribute('aria-expanded',o)"><i></i><i></i><i></i></button>
     <ul class="links">
